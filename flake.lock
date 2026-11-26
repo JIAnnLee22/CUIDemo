@@ -1,0 +1,42 @@
+{
+  "nodes": {
+    "cui": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795634609,
+        "narHash": "sha256-YnmnjwfX/flpOnHFtBr4zTicUXc1kTB3tNgTxHl9zYw=",
+        "owner": "yappologistic",
+        "repo": "CUI",
+        "rev": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yappologistic",
+        "ref": "v1.5.0",
+        "repo": "CUI",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1795371335,
+        "narHash": "sha256-3Xq+XlDu5l+UJ0cc+Jigs84+tz7Qu92NgXVHgJwC52M=",
+        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/nixexprs.tar.zst"
+      },
+      "original": {
+        "id": "nixpkgs",
+        "type": "indirect"
+      }
+    },
+    "root": {
+      "inputs": {
+        "cui": "cui",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
