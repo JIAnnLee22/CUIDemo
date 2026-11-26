@@ -74,9 +74,15 @@
 
       devShells = eachSystem (system: pkgs: {
         default = pkgs.mkShell {
-          packages = nativeDeps pkgs ++ buildDeps pkgs;
+          packages = nativeDeps pkgs ++ buildDeps pkgs ++ [ pkgs.clang-tools ];
           shellHook = ''
-            echo "CUIDemo dev shell — cmake -B build && cmake --build build"
+            if [ -f flake.nix ] && [ -f CMakeLists.txt ]; then
+              # 只配置不编译；复用锁定的 CUI 源码，不再由 CMake 下载。
+              cmake -S . -B build \
+                -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
+                -DFETCHCONTENT_SOURCE_DIR_CUI=${cui} ||
+                echo "CUIDemo: CMake 配置失败，clangd 的编译数据库可能未更新。" >&2
+            fi
           '';
         };
       });
