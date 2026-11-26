@@ -27,3 +27,16 @@ target_link_libraries(cuidemo PRIVATE cui::cui)
 cui_app_target(cuidemo)
 
 install(TARGETS cuidemo DESTINATION bin)
+
+# 本地开发便利：构建完立刻把 demo 跑起来。
+# 打包（Nix 沙箱、CI）里没有显示服务，必须关掉，否则构建阶段就会失败。
+option(CUIDEMO_RUN_AFTER_BUILD "Run the demo after building it" ON)
+
+if(CUIDEMO_RUN_AFTER_BUILD)
+	add_custom_target(run_after_build ALL
+					COMMAND $<TARGET_FILE:cuidemo>
+					DEPENDS cuidemo
+					WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+					COMMENT "running cuidemo"
+	)
+endif()
