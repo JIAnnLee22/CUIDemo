@@ -22,8 +22,7 @@
       # 开发与打包共用同一套依赖，保证 nix develop 里手动 cmake 与 nix build 看到相同的头文件/库
       buildDeps =
         pkgs: with pkgs; [
-          libx11
-          xorgproto
+				  SDL2
           libGL
         ];
 

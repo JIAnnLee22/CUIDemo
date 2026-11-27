@@ -7,6 +7,11 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
+set(CUI_PLATFORM "wayland" CACHE STRING "" FORCE)
+set(CUI_VULKAN OFF CACHE BOOL "" FORCE)
+set(CUI_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(CUI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+
 # cui framework
 FetchContent_Declare(
 				cui
@@ -23,6 +28,11 @@ add_executable(cuidemo ${SOURCES})
 
 target_include_directories(cuidemo PRIVATE include)
 target_link_libraries(cuidemo PRIVATE cui::cui)
+
+option(CUI_CTP_LIGHT "Use Catppuccin Latte instead of Mocha" OFF)
+if(CUI_CTP_LIGHT)
+	target_compile_definitions(cuidemo PRIVATE CUI_CTP_LIGHT)
+endif()
 
 cui_app_target(cuidemo)
 
